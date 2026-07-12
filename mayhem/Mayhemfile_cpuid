@@ -1,0 +1,9 @@
+project: cpuid
+target: cpuid
+
+cmds:
+  - cmd: /mayhem/build/cpuid --parse @@
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/cpuid/testsuite
