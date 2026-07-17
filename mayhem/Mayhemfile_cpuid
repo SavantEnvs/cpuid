@@ -1,0 +1,13 @@
+project: savantenvs/cpuid
+target: cpuid
+
+cmds:
+  # In-process libFuzzer harness over the `cpuid --parse` code path (cpuid_load_from_file +
+  # decode pipeline). The old raw-CLI form (`/mayhem/build/cpuid --parse @@`) was uninstrumented
+  # and measured 0 edges in Mayhem; the libFuzzer harness preserves the target name `cpuid`.
+  - cmd: /mayhem/build/cpuid
+    libfuzzer: true
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/cpuid/testsuite
